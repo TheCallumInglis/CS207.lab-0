@@ -1,31 +1,38 @@
+import java.util.Scanner;
+
 public class CeasarCipher {
 
     String message;
 
-    CeasarCipher(String message) {
-        this.message = message;
+    CeasarCipher() {
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter your coded message: ");
+        this.message = input.nextLine();
     }
 
     /*
         Cracks the Ceaser cipher
      */
     private void crack() {
-        char temp;
         String decoded = "";
 
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter a shift value: ");
+        int shift = input.nextInt();
+
         for (int i = 0; i < message.length(); i++) {
-            temp = message.charAt(i);
+            char temp = message.charAt(i);
             if (temp != ' ')
-                temp -= 3;
+                temp -= shift;
 
             decoded += temp;
         }
 
-        System.out.println("\"" + message + "\" has been decoded to mean \"" + decoded + "\"");
+        System.out.println("\"" + message + "\" has been translated to mean \"" + decoded + "\"");
     }
 
     public static void main(String[] args) {
-        CeasarCipher c = new CeasarCipher("L DP D FRGHEUHDHU");
+        CeasarCipher c = new CeasarCipher();
         c.crack();
     }
 }
